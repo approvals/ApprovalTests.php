@@ -1,22 +1,22 @@
-FROM php:5.6.30-cli
+FROM php:8.5-cli
 
 # OS and required software updates
 RUN apt-get update && \
-    apt-get install -y git zip unzip
+    apt-get install -y git zip unzip && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Download latest version of composer
-RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-RUN php composer-setup.php
-RUN php -r "unlink('composer-setup.php');"
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 # Install packages
 COPY composer.json composer.lock /app/
-RUN php composer.phar update
+RUN composer install --no-interaction --no-scripts --no-autoloader
 
 # Copy over app
 COPY ./ /app/
+RUN composer dump-autoload
 
 # Run tests
 CMD ["vendor/bin/phpunit"]

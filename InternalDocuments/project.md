@@ -25,7 +25,8 @@ result against an approved file and launches a diff reporter when they differ. P
   Linux and macOS (`common/`).
 - PHPUnit is 13 (`composer.lock`); `phpunit.xml` uses its schema. `src/autoload.php` turns deprecations into
   exceptions, so new PHP deprecations fail tests.
-- `vendor/` is not committed. `Dockerfile` is old (PHP 5.6) and not used by the build.
+- `vendor/` is not committed. `Dockerfile` (`php:8.5-cli`, composer from the `composer:2` image) is an alternative way to run the tests:
+  `docker build -t approvaltests-php .` then `docker run --rm approvaltests-php`. CI and `./build_and_test` don't use it.
 
 ## CI
 - `.github/workflows/build.yml`: `build_and_test` on `ubuntu-latest` and `windows-latest` (Git Bash), on push,

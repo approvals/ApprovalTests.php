@@ -46,6 +46,13 @@ search for 'approval-tests'. If you're using Composer, you can add it as follows
 composer req --dev approvals/approval-tests
 ```
 
+To run this project's own tests without installing PHP, use Docker (PHP 8.5):
+
+```sh
+docker build -t approvaltests-php .
+docker run --rm approvaltests-php
+```
+
 [Video Tutorials](http://www.youtube.com/playlist?list=PLFBA98F47156EFAA9&feature=view_all)
 ---
 
