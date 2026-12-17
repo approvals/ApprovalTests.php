@@ -16,11 +16,22 @@ result against an approved file and launches a diff reporter when they differ. P
 - `docs/`, `README.md`: docs; code snippets are kept in sync by MarkdownSnippets (`mdsnippets.json`)
 
 ## Build and test
-- `composer install`, then `vendor/bin/phpunit` (config: `phpunit.xml`). `run_tests.sh` does both.
-- `vendor/` is not committed.
+- Run `./build_and_test`. It only calls mise: `mise install` then `mise task run build_and_test`.
+- `mise.toml` pins the tools and defines the tasks: `install_dependencies` (`composer install`),
+  `build` (`composer validate`), `test` (PHPUnit), and `build_and_test`.
+- PHP is not mise's registry `php` (that compiles from source and needs bison, re2c and dev libraries).
+  It is static-php.dev's prebuilt static CLI, per platform, via the `http:` backend; Composer is `composer.phar`
+  via `http:` too. Pick a PHP version that static-php.dev publishes for Windows (`windows/spc-max/`), which lags
+  Linux and macOS (`common/`).
+- PHPUnit is 13 (`composer.lock`); `phpunit.xml` uses its schema. `src/autoload.php` turns deprecations into
+  exceptions, so new PHP deprecations fail tests.
+- `vendor/` is not committed. `Dockerfile` is old (PHP 5.6) and not used by the build.
 
 ## CI
-- `.github/workflows/build.yml`: matrix of PHP 7.0–8.1 with PHPUnit 6–9 on `ubuntu-18.04`, using
-  `shivammathur/setup-php`.
+- `.github/workflows/build.yml`: `build_and_test` on `ubuntu-latest` and `windows-latest` (Git Bash), on push,
+  pull request, manually and monthly.
+- `.github/workflows/build-macos.yml`: the same on `macos-latest`, kept separate because macOS runners are often
+  unavailable and a job that never gets a runner is cancelled, which would fail the main build.
 - `.github/workflows/md_snippets.yml`: runs MarkdownSnippets on push and commits doc changes.
+- History: CI broke because `build.yml` ran on `ubuntu-18.04`, a retired runner image, so jobs never started.
 - Note: `gh` defaults to the `upstream` remote (mattcan/approval-tests); pass `-R approvals/ApprovalTests.php`.
