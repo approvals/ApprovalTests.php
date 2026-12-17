@@ -69,10 +69,8 @@ Podcasts
 ---
 If you prefer auditory learning, you might enjoy the following podcast (Note: Some of these talk about the .Net and Java side)
 
-- [Cucumber Podcast](https://cucumber.io/blog/2017/01/26/approval-testing)
 - [Hanselminutes](http://www.hanselminutes.com/360/approval-tests-with-llewellyn-falco)
 - [Herding Code](http://www.developerfusion.com/media/122649/herding-code-117-llewellyn-falcon-on-approval-tests/)
-- [The Watir Podcast](http://watirpodcast.com/podcast-53/)
 
 
 
@@ -144,13 +142,13 @@ The suggested fix is to add
 More Info
 ---
 
-- [Website](http://approvaltests.com/)
+- [Website](https://approvaltests.com/)
 - [Blog](http://blog.approvaltests.org/)
 - [Getting Started Doc](https://github.com/approvals/ApprovalTests.Java/blob/master/approvaltests/docs/tutorials/GettingStarted.md)
 
 
 ## LICENSE
-[Apache 2.0 License](https://github.com/SignalR/SignalR/blob/master/LICENSE.md)
+[Apache 2.0 License](https://github.com/approvals/ApprovalTests.php/blob/Main/LICENSE)
 
 
 Questions?
