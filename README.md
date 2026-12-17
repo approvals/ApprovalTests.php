@@ -47,9 +47,15 @@ search for 'approval-tests'. If you're using Composer, you can add it as follows
 composer require --dev approvals/approval-tests
 ```
 
+Supported PHP versions
+---
+- Current releases (`v0.2` and later) need PHP 8.0 or newer.
+- `v0.1.x` supports PHP 7.1 and newer (`composer require --dev approvals/approval-tests:^0.1`).
+- PHP 5.6 and 7.0 are not supported; Composer will refuse to install the package there.
+
 Releases are tagged (for example `v0.1.0`), so this works with Composer's default `minimum-stability` of `stable`.
 
-- `v0.1.x` is the last line without the PHP 8.0 requirement.
+- `v0.1.x` is the last line without the PHP 8.0 requirement (it needs PHP 7.1+).
 - `dev-Main` tracks the `Main` branch: `composer require --dev approvals/approval-tests dev-Main`
 
 To run this project's own tests without installing PHP, use Docker (PHP 8.5):
