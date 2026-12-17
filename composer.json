@@ -4,6 +4,7 @@
     "type": "library",
     "homepage": "https://github.com/approvals/ApprovalTests.php",
     "require": {
+        "php": ">=7.1",
         "phpunit/phpunit": ">=5.4.0"
     },
     "license": "Apache-2.0",
