@@ -36,6 +36,7 @@ Approval Tests can be used for verifying objects that require more than a simple
 - Xml
 - Html
 - Json (see [features](docs/features.md))
+- Scrubbers for generated values like CSRF tokens and GUIDs (see [features](docs/features.md#scrubbing-generated-values))
 
 How to get it
 ---

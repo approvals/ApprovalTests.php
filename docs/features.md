@@ -50,3 +50,24 @@ will create the approved file
 ```
 <sup><a href='/tests/approvals/ApprovalTest.testVerifyAsJson.approved.txt#L1-L14' title='Snippet source file'>snippet source</a> | <a href='#snippet-tests/approvals/ApprovalTest.testVerifyAsJson.approved.txt' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
+
+## Scrubbing generated values
+
+Some output changes on every run, like a CSRF token in a form or a GUID. Pass an `Options` with a scrubber as the last argument of any `verify*` method, and the received text is scrubbed before it is compared.
+
+Built-in scrubbers: `RegExScrubber` (replacement is a string or a callable getting the 1-based number of the distinct match), `GuidScrubber` (`guid_1`, `guid_2`, ...), and the `Scrubbers` helpers `scrubAll`, `removeLinesContaining` and `scrubGuid`. A bare `Reporter` is still accepted as the last argument.
+
+<!-- snippet: scrub_csrf_token -->
+<a id='snippet-scrub_csrf_token'></a>
+```php
+public function testScrubCsrfToken()
+{
+    $html = $this->formWithRandomToken();
+    $options = (new Options())->withScrubber(
+        new RegExScrubber('/(name="_token" value=")[^"]+/', '$1<csrf_token>')
+    );
+    Approvals::verifyHtml($html, $options);
+}
+```
+<sup><a href='/tests/ScrubbingHtmlTest.php#L21-L28' title='Snippet source file'>snippet source</a> | <a href='#snippet-scrub_csrf_token' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
