@@ -1,0 +1,19 @@
+name: build-macos
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '05 5 1 * *' # At 05:05 on day-of-month 1
+
+jobs:
+  build:
+    # macOS runners are often unavailable, so this is a separate workflow and can't fail the main build
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - name: build and test
+        run: ./build_and_test

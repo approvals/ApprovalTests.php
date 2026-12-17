@@ -1,47 +1,23 @@
-# .github/workflows/build.yml
-name: "build"
+name: build
 
-on: [ push, pull_request, workflow_dispatch ]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '05 5 1 * *' # At 05:05 on day-of-month 1
 
 jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
 
-    build:
-        name:    "PHP ${{ matrix.php}} / ${{matrix.php_unit}} "
-        runs-on: ubuntu-18.04
-
-        strategy:
-            matrix:
-                include:
-                  - php: "7.0"
-                    php_unit: 6
-                  - php: "7.1"
-                    php_unit: 7
-                  - php: "7.2"
-                    php_unit: 7
-                  - php: "7.3"
-                    php_unit: 7
-                  - php: "7.2"
-                    php_unit: 8
-                  - php: "7.3"
-                    php_unit: 8
-                  - php: "8.1"
-                    php_unit: 9
-
-        steps:
-            -   name: "Checkout"
-                uses: actions/checkout@v2
-
-            -   name: "Build environment"
-                uses: shivammathur/setup-php@v2
-                with:
-                    php-version: "${{ matrix.php }}"
-
-            -   name: "Dependencies"
-                run:  |
-                      php --version
-                      composer --version
-                      composer require phpunit/phpunit:^${{matrix.php_unit}} --update-with-dependencies
-                      composer install --no-interaction
-            -   name: "Tests"
-                run:  ./run_tests.sh
-            
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - name: build and test
+        shell: bash
+        run: ./build_and_test
