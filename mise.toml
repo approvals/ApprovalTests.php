@@ -31,3 +31,9 @@ depends = ["build"]
 [tasks.build_and_test]
 depends = ["test"]
 run = "php --version"
+
+# Used by run_markdown_templates.sh and the update-markdown-snippets workflow. Needs the dotnet SDK.
+# A task-only tool, so ./build_and_test does not need dotnet.
+[tasks.markdown_templates]
+tools = { "dotnet:MarkdownSnippets.Tool" = "31.0.0" }
+run = "mdsnippets"

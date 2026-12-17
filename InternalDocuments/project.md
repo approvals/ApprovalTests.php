@@ -13,7 +13,9 @@ result against an approved file and launches a diff reporter when they differ. P
 - `src/Writers/`: `TextWriter`
 - `src/autoload.php`: PHPUnit bootstrap; loads composer's autoloader and turns PHP errors into `ErrorException`
 - `tests/`: PHPUnit tests, with `*.approved.*` files in `tests/approvals/`
-- `docs/`, `README.md`: docs; code snippets are kept in sync by MarkdownSnippets (`mdsnippets.json`)
+- `docs/`, `README.md`: docs; code snippets are kept in sync by MarkdownSnippets (`mdsnippets.json`).
+  Run `./run_markdown_templates.sh` after changing a `begin-snippet` in a test; it runs mise task `markdown_templates`
+  (MarkdownSnippets.Tool pinned there as a task-only tool, needs the dotnet SDK; `./build_and_test` does not)
 
 ## Build and test
 - Run `./build_and_test`. It only calls mise: `mise install` then `mise task run build_and_test`.
@@ -33,7 +35,7 @@ result against an approved file and launches a diff reporter when they differ. P
   pull request, manually and monthly.
 - `.github/workflows/build-macos.yml`: the same on `macos-latest`, kept separate because macOS runners are often
   unavailable and a job that never gets a runner is cancelled, which would fail the main build.
-- `.github/workflows/md_snippets.yml`: runs MarkdownSnippets on push and commits doc changes.
+- `.github/workflows/md_snippets.yml`: runs `./run_markdown_templates.sh` on push and commits doc changes.
 - History: CI broke because `build.yml` ran on `ubuntu-18.04`, a retired runner image, so jobs never started.
 - Note: `gh` defaults to the `upstream` remote (mattcan/approval-tests); pass `-R approvals/ApprovalTests.php`.
 
