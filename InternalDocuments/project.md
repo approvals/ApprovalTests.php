@@ -36,3 +36,11 @@ result against an approved file and launches a diff reporter when they differ. P
 - `.github/workflows/md_snippets.yml`: runs MarkdownSnippets on push and commits doc changes.
 - History: CI broke because `build.yml` ran on `ubuntu-18.04`, a retired runner image, so jobs never started.
 - Note: `gh` defaults to the `upstream` remote (mattcan/approval-tests); pass `-R approvals/ApprovalTests.php`.
+
+## Releasing
+- Run the `release` workflow from the GitHub Actions tab, or
+  `gh workflow run release.yml -R approvals/ApprovalTests.php -f version=X.Y.Z` (no leading `v`).
+  It runs `./build_and_test`, then `gh release create vX.Y.Z`, which creates the tag.
+- Packagist learns of the new tag through the repo's GitHub webhook. Every push to `Main` already updates
+  Packagist's `dev-Main` the same way.
+- `v0.1.0` is the last version without the PHP 8.0 requirement.

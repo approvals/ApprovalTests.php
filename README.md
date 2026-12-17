@@ -8,7 +8,7 @@
 
 - [ApprovalTests.PHP](#approvaltestsphp)
   - [What can it be used for?](#what-can-it-be-used-for)
-  - [How to get it](#how-to-get-it)
+  - [Installation](#installation)
   - [Video Tutorials](#video-tutorials)
   - [Podcasts](#podcasts)
   - [Examples](#examples)
@@ -38,14 +38,19 @@ Approval Tests can be used for verifying objects that require more than a simple
 - Json (see [features](docs/features.md))
 - Options and Scrubbers for generated values like CSRF tokens and GUIDs (see [features](docs/features.md#options))
 
-How to get it
+Installation
 ---
 It's on [Packagist](https://packagist.org/packages/approvals/approval-tests);
 search for 'approval-tests'. If you're using Composer, you can add it as follows:
 
 ```sh
-composer req --dev approvals/approval-tests
+composer require --dev approvals/approval-tests
 ```
+
+Releases are tagged (for example `v0.1.0`), so this works with Composer's default `minimum-stability` of `stable`.
+
+- `v0.1.x` is the last line without the PHP 8.0 requirement.
+- `dev-Main` tracks the `Main` branch: `composer require --dev approvals/approval-tests dev-Main`
 
 To run this project's own tests without installing PHP, use Docker (PHP 8.5):
 
