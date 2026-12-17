@@ -28,16 +28,20 @@ class ScrubbingHtmlTest extends TestCase
     }
     # end-snippet
 
+    # begin-snippet: bare_reporter
     public function testBareReporterStillWorks()
     {
         $this->expectException(\Exception::class);
         Approvals::verifyHtml($this->formWithRandomToken(), new QuietReporter());
     }
+    # end-snippet
 
+    # begin-snippet: options_with_reporter
     public function testOptionsWithReporter()
     {
         $this->expectException(\Exception::class);
         $options = (new Options())->withReporter(new QuietReporter());
         Approvals::verifyHtml($this->formWithRandomToken(), $options);
     }
+    # end-snippet
 }

@@ -36,7 +36,7 @@ Approval Tests can be used for verifying objects that require more than a simple
 - Xml
 - Html
 - Json (see [features](docs/features.md))
-- Scrubbers for generated values like CSRF tokens and GUIDs (see [features](docs/features.md#scrubbing-generated-values))
+- Options and Scrubbers for generated values like CSRF tokens and GUIDs (see [features](docs/features.md#options))
 
 How to get it
 ---
@@ -108,6 +108,25 @@ Will Produce a File
 <!-- endSnippet -->
 
 Simply rename this to ApprovalTest.testVerifyArray.approved.txt and the test will now pass.
+
+Generated values (CSRF tokens, GUIDs) can be scrubbed with `Options`:
+
+<!-- snippet: scrub_csrf_token -->
+<a id='snippet-scrub_csrf_token'></a>
+```php
+    public function testScrubCsrfToken()
+    {
+        $html = $this->formWithRandomToken();
+        $options = (new Options())->withScrubber(
+            new RegExScrubber('/(name="_token" value=")[^"]+/', '$1<csrf_token>')
+        );
+        Approvals::verifyHtml($html, $options);
+    }
+```
+<sup><a href='/tests/ScrubbingHtmlTest.php#L20-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-scrub_csrf_token' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+See [features](docs/features.md#options) for `Options`, `RegExScrubber`, `GuidScrubber` and `Scrubbers`.
 
 Approved File Artifacts
 ---
