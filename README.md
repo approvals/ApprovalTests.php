@@ -119,14 +119,14 @@ Generated values (CSRF tokens, GUIDs) can be scrubbed with `Options`:
 <!-- snippet: scrub_csrf_token -->
 <a id='snippet-scrub_csrf_token'></a>
 ```php
-    public function testScrubCsrfToken()
-    {
-        $html = $this->formWithRandomToken();
-        $options = (new Options())->withScrubber(
-            new RegExScrubber('/(name="_token" value=")[^"]+/', '$1<csrf_token>')
-        );
-        Approvals::verifyHtml($html, $options);
-    }
+public function testScrubCsrfToken()
+{
+    $html = $this->formWithRandomToken();
+    $options = (new Options())->withScrubber(
+        new RegExScrubber('/(name="_token" value=")[^"]+/', '$1<csrf_token>')
+    );
+    Approvals::verifyHtml($html, $options);
+}
 ```
 <sup><a href='/tests/ScrubbingHtmlTest.php#L20-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-scrub_csrf_token' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
