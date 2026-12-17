@@ -1,0 +1,33 @@
+# PHP comes from static-php.dev's prebuilt static CLI builds, so nothing is compiled and no system
+# packages are needed. 8.5.5 is the newest version they publish for every platform (Windows lags).
+[tools."http:php"]
+version = "8.5.5"
+
+[tools."http:php".platforms]
+linux-x64 = { url = "https://dl.static-php.dev/static-php-cli/common/php-{{ version }}-cli-linux-x86_64.tar.gz" }
+linux-arm64 = { url = "https://dl.static-php.dev/static-php-cli/common/php-{{ version }}-cli-linux-aarch64.tar.gz" }
+macos-x64 = { url = "https://dl.static-php.dev/static-php-cli/common/php-{{ version }}-cli-macos-x86_64.tar.gz" }
+macos-arm64 = { url = "https://dl.static-php.dev/static-php-cli/common/php-{{ version }}-cli-macos-aarch64.tar.gz" }
+windows-x64 = { url = "https://dl.static-php.dev/static-php-cli/windows/spc-max/php-{{ version }}-cli-win.zip" }
+
+[tools."http:composer"]
+version = "2.11.4"
+url = "https://getcomposer.org/download/{{ version }}/composer.phar"
+checksum_url = "https://getcomposer.org/download/{{ version }}/composer.phar.sha256sum"
+bin = "composer"
+windows_script_interpreter = "php"
+
+[tasks.install_dependencies]
+run = "composer install --no-interaction"
+
+[tasks.build]
+run = "composer validate --no-check-publish"
+depends = ["install_dependencies"]
+
+[tasks.test]
+run = "php vendor/phpunit/phpunit/phpunit"
+depends = ["build"]
+
+[tasks.build_and_test]
+depends = ["test"]
+run = "php --version"
